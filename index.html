@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bezobrazie Clan | PUBG Mobile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/clan-logo.png">
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-purple: #1a0b2e;
+            --purple: #2d1b69;
+            --light-purple: #3d2a8c;
+            --pink: #ff00ff;
+            --hot-pink: #ff1493;
+            --light-pink: #ff66cc;
+            --white: #ffffff;
+            --gray: #cccccc;
+            --dark-gray: #333333;
+            --glass-bg: rgba(45, 27, 105, 0.25);
+            --glass-border: rgba(255, 0, 255, 0.2);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--dark-purple) 0%, var(--purple) 50%, #0a0418 100%);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Типография */
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Навигация */
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            margin-bottom: 2rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .logo i {
+            color: var(--pink);
+            font-size: 2rem;
+        }
+
+        .clan-tag {
+            background: var(--pink);
+            color: var(--dark-purple);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Главная секция */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: var(--light-pink);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-around;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Секции - ВСЕ СЕКЦИИ ВИДИМЫ */
+        section {
+            padding: 4rem 0;
+            min-height: 100vh;
+            display: block !important; /* Убираем скрытие секций */
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header p {
+            color: var(--light-pink);
+            font-size: 1.2rem;
+        }
+
+        /* Карточки контента */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-card h3 {
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .goals-list {
+            list-style: none;
+        }
+
+        .goals-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .goals-list i {
+            color: var(--pink);
+            margin-top: 3px;
+        }
+
+        .schedule {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.8rem;
+            background: rgba(255, 0, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--pink);
+        }
+
+        .time {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Состав клана */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .member-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-rank {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .leader {
+            background: linear-gradient(45deg, var(--pink), var(--hot-pink));
+            color: var(--white);
+        }
+
+        .officer {
+            background: linear-gradient(45deg, #9d4edd, #7b2cbf);
+            color: var(--white);
+        }
+
+        .veteran {
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            color: var(--white);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--purple), var(--light-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: var(--pink);
+        }
+
+        .member-role {
+            color: var(--light-pink);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-kd {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .member-stats {
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Достижения */
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .achievement-card.major {
+            border: 2px solid var(--pink);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .achievement-place {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-desc {
+            color: var(--gray);
+        }
+
+        .achievements-list ul {
+            list-style: none;
+        }
+
+        .achievements-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .achievements-list i {
+            color: var(--pink);
+            margin-top: 3px;
+        }
+
+        /* Вступление в клан */
+        .join-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .requirements ul {
+            list-style: none;
+        }
+
+        .requirements li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .requirements i {
+            color: var(--pink);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-pink);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Контакты */
+        .contacts-container {
+            margin-bottom: 3rem;
+        }
+
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .discord {
+            background: linear-gradient(45deg, #5865F2, #404EED);
+            color: white;
+        }
+
+        .telegram {
+            background: linear-gradient(45deg, #0088cc, #00aced);
+            color: white;
+        }
+
+        .youtube {
+            background: linear-gradient(45deg, #FF0000, #CC0000);
+            color: white;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #E4405F, #C13584);
+            color: white;
+        }
+
+        .social-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-details i {
+            color: var(--pink);
+            width: 20px;
+        }
+
+        /* Footer */
+        .glass-footer {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: var(--glass-bg);
+            border-top: 1px solid var(--glass-border);
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink);
+        }
+
+        .footer-disclaimer {
+            max-width: 600px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .notification.error {
+            border-left: 4px solid #f44336;
+        }
+
+        .notification.info {
+            border-left: 4px solid #2196F3;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark-purple);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-link {
+                padding: 1rem;
+                display: block;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .members-grid,
+            .achievements-container,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 3rem 0;
+                min-height: auto;
+            }
+        }
+
+        /* Glass эффекты */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 0, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(255, 0, 255, 0.2);
+        }
+
+        .glass-logo {
+            background: rgba(45, 27, 105, 0.3);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 255, 0.2);
+        }
+
+        .glass-hero {
+            background: rgba(26, 11, 46, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 30px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pink), transparent);
+        }
+
+        .glass-button {
+            background: linear-gradient(45deg, var(--purple), var(--light-purple));
+            border: 1px solid var(--pink);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .glass-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--pink), var(--hot-pink));
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .glass-button:hover::before {
+            left: 0;
+        }
+
+        .glass-button:hover {
+            border-color: var(--hot-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Фоновые эффекты */
+        .bg-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(45, 27, 105, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-particles::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--pink);
+            box-shadow: 
+                10vw 10vh 0 1px var(--pink),
+                20vw 20vh 0 2px var(--light-pink),
+                30vw 30vh 0 1px var(--pink),
+                40vw 40vh 0 2px var(--light-pink),
+                50vw 50vh 0 1px var(--pink),
+                60vw 60vh 0 2px var(--light-pink),
+                70vw 70vh 0 1px var(--pink),
+                80vw 80vh 0 2px var(--light-pink),
+                90vw 90vh 0 1px var(--pink);
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Неоновые эффекты */
+        .neon-text {
+            text-shadow: 
+                0 0 5px var(--pink),
+                0 0 10px var(--pink),
+                0 0 15px var(--pink),
+                0 0 20px var(--pink);
+        }
+
+        .neon-border {
+            box-shadow: 
+                inset 0 0 10px var(--pink),
+                0 0 10px var(--pink),
+                inset 0 0 20px var(--pink),
+                0 0 20px var(--pink);
+        }
+
+        /* Пульсация для важных элементов */
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Float анимация для частиц */
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-40px) translateX(0);
+            }
+            75% {
+                transform: translateY(-20px) translateX(-10px);
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые элементы -->
+    <div class="bg-blur"></div>
+    <div class="bg-particles"></div>
+    
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+    
+    <!-- Основной контейнер -->
+    <div class="container">
+        <!-- Header с навигацией -->
+        <header class="glass-nav">
+            <nav class="navbar">
+                <div class="logo-container">
+                    <div class="logo glass-logo">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <span>BEZOBRAZIE</span>
+                    </div>
+                    <div class="clan-tag">[BZBR]</div>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> О клане</a></li>
+                    <li><a href="#members" class="nav-link"><i class="fas fa-users"></i> Состав</a></li>
+                    <li><a href="#achievements" class="nav-link"><i class="fas fa-trophy"></i> Достижения</a></li>
+                    <li><a href="#join" class="nav-link"><i class="fas fa-user-plus"></i> Вступить</a></li>
+                    <li><a href="#contacts" class="nav-link"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Основной контент -->
+        <main>
+            <!-- Главная секция -->
+            <section id="home">
+                <div class="hero glass-hero">
+                    <h1 class="hero-title">CLAN <span class="highlight">BEZOBRAZIE</span></h1>
+                    <p class="hero-subtitle">Элитный клан PUBG Mobile</p>
+                    <div class="hero-stats glass-card">
+                        <div class="stat-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div class="stat-number">2025</div>
+                            <div class="stat-label">Основан</div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Игроков</div>
+                        </div>
+                    </div>
+                    <a href="#join" class="cta-button glass-button">
+                        <i class="fas fa-gamepad"></i> Присоединиться к клану
+                    </a>
+                </div>
+            </section>
+
+            <!-- О клане -->
+            <section id="about">
+                <div class="section-header">
+                    <h2><i class="fas fa-info-circle"></i> О нашем клане</h2>
+                    <p>Наша история, философия и цели</p>
+                </div>
+                <div class="about-content">
+                    <div class="glass-card about-card">
+                        <h3><i class="fas fa-crosshairs"></i> Наша философия</h3>
+                        <p>Клан <span class="highlight">Bezobrazie</span> создан для игроков, которые стремятся к совершенству в PUBG Mobile. Мы сочетаем тактическое мастерство, слаженную командную работу и бескомпромиссное стремление к победе.</p>
+                        <p>Наше название отражает наш стиль игры - непредсказуемый, агрессивный и эффективный.</p>
+                    </div>
+                    
+                    <div class="glass-card about-card">
+                        <h3><i class="fas fa-bullseye"></i> Наши цели</h3>
+                        <ul class="goals-list">
+                            <li><i class="fas fa-check"></i> Победы в турнирах регионального и международного уровня</li>
+                            <li><i class="fas fa-check"></i> Развитие киберспортивной дисциплины среди участников</li>
+                            <li><i class="fas fa-check"></i> Создание сильного игрового сообщества</li>
+                            <li><i class="fas fa-check"></i> Поддержка и развитие новых талантов</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass-card about-card">
+                        <h3><i class="fas fa-calendar-check"></i> Тренировки и активность</h3>
+                        <p>Мы проводим регулярные тренировки 5 раз в неделю, стратегические разборы и командные игры. Наш клан активен в игре ежедневно с 18:00 до 23:00 по МСК.</p>
+                        <div class="schedule">
+                            <div class="schedule-item">
+                                <span class="day">ПН-ПТ</span>
+                                <span class="time">18:00 - 23:00</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="day">СБ-ВС</span>
+                                <span class="time">14:00 - 02:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Состав клана -->
+            <section id="members">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Ключевые игроки</h2>
+                    <p>Наша сильнейшая команда</p>
+                </div>
+                <div class="members-grid">
+                    <div class="member-card glass-card">
+                        <div class="member-rank leader">Лидер</div>
+                        <div class="member-avatar">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Shadow</h3>
+                        <p class="member-role">IGL / Снайпер</p>
+                        <p class="member-kd">KD: 8.7</p>
+                        <div class="member-stats">
+                            <span>🏆 142 победы</span>
+                            <span>🎯 4,589 фрагов</span>
+                        </div>
+                    </div>
+                    
+                    <div class="member-card glass-card">
+                        <div class="member-rank officer">Офицер</div>
+                        <div class="member-avatar">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Raven</h3>
+                        <p class="member-role">Ассаултер</p>
+                        <p class="member-kd">KD: 7.9</p>
+                        <div class="member-stats">
+                            <span>🏆 98 побед</span>
+                            <span>🎯 3,872 фрага</span>
+                        </div>
+                    </div>
+                    
+                    <div class="member-card glass-card">
+                        <div class="member-rank officer">Офицер</div>
+                        <div class="member-avatar">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Viper</h3>
+                        <p class="member-role">Поддержка</p>
+                        <p class="member-kd">KD: 7.2</p>
+                        <div class="member-stats">
+                            <span>🏆 87 побед</span>
+                            <span>🎯 3,421 фраг</span>
+                        </div>
+                    </div>
+                    
+                    <div class="member-card glass-card">
+                        <div class="member-rank veteran">Ветеран</div>
+                        <div class="member-avatar">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Phoenix</h3>
+                        <p class="member-role">Разведчик</p>
+                        <p class="member-kd">KD: 6.8</p>
+                        <div class="member-stats">
+                            <span>🏆 76 побед</span>
+                            <span>🎯 2,945 фрагов</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Достижения -->
+            <section id="achievements">
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> Наши достижения</h2>
+                    <p>Турниры и победы</p>
+                </div>
+                <div class="achievements-container">
+                    <div class="glass-card achievement-card major">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>PMCO 2023</h3>
+                        <p class="achievement-place">1 место</p>
+                        <p class="achievement-desc">Победители регионального этапа</p>
+                    </div>
+                    
+                    <div class="glass-card achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h3>PUBG Mobile Cup</h3>
+                        <p class="achievement-place">2 место</p>
+                        <p class="achievement-desc">Финалисты национального турнира</p>
+                    </div>
+                    
+                    <div class="glass-card achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>Clan Wars S5</h3>
+                        <p class="achievement-place">3 место</p>
+                        <p class="achievement-desc">Призеры сезона Clan Wars</p>
+                    </div>
+                    
+                    <div class="achievements-list glass-card">
+                        <h3>Другие награды</h3>
+                        <ul>
+                            <li><i class="fas fa-star"></i> Победители ESL Mobile Open 2022</li>
+                            <li><i class="fas fa-star"></i> Финалисты PMPL 2023</li>
+                            <li><i class="fas fa-star"></i> 1 место в Clan Challenge x10</li>
+                            <li><i class="fas fa-star"></i> Лучший клан месяца (март 2023)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Вступить в клан -->
+            <section id="join">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Как вступить в клан?</h2>
+                    <p>Требования и процесс вступления</p>
+                </div>
+                <div class="join-container">
+                    <div class="requirements glass-card">
+                        <h3><i class="fas fa-list-check"></i> Требования</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Уровень: 50+</li>
+                            <li><i class="fas fa-check"></i> Возраст: 16+ лет</li>
+                            <li><i class="fas fa-check"></i> Наличие микрофона для общения</li>
+                            <li><i class="fas fa-check"></i> Активность: 500 энергии в неделю</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="join-form glass-card">
+                        <h3><i class="fas fa-file-signature"></i> Заявка на вступление</h3>
+                        <form id="joinForm">
+                            <div class="form-group">
+                                <label for="nickname"><i class="fas fa-user"></i> UID в PUBGm</label>
+                                <input type="text" id="nickname" required placeholder="51675966308">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="kd"><i class="fas fa-crosshairs"></i> Ваш часовой пояс</label>
+                                <input type="text" id="timezone" required placeholder="+2 от мск">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="discord"><i class="fab fa-telegram"></i> Telegram</label>
+                                <input type="text" id="telegram" required placeholder="@username или +79991234567">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rank"><i class="fas fa-chart-line"></i> Ранг в PUBG</label>
+                                <select id="rank" required>
+                                    <option value="">Выберите ранг</option>
+                                    <option value="Бронза">Бронза</option>
+                                    <option value="Серебро">Серебро</option>
+                                    <option value="Золото">Золото</option>
+                                    <option value="Платина">Платина</option>
+                                    <option value="Алмаз">Алмаз</option>
+                                    <option value="Корона">Корона</option>
+                                    <option value="Завоеватель">Завоеватель</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="submit-button glass-button">
+                                <i class="fas fa-paper-plane"></i> Отправить заявку
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Контакты -->
+            <section id="contacts">
+                <div class="section-header">
+                    <h2><i class="fas fa-envelope"></i> Контакты</h2>
+                    <p>Свяжитесь с нами</p>
+                </div>
+                <div class="contacts-container">
+                    <div class="contact-info glass-card">
+                        <h3>Наши соцсети</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-button discord">
+                                <i class="fab fa-discord"></i> Discord
+                            </a>
+                            <a href="#" class="social-button telegram">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </a>
+                            <a href="#" class="social-button youtube">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </a>
+                            <a href="#" class="social-button instagram">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                        </div>
+                        
+                        <div class="contact-details">
+                            <p><i class="fas fa-gamepad"></i> Клан в PUBG Mobile: <strong>BEZOBRAZIE [BZBR]</strong></p>
+                            <p><i class="fas fa-user-tie"></i> Лидер клана: <strong>Shadow (ID: 5124879661)</strong></p>
+                            <p><i class="fas fa-clock"></i> Время активности: <strong>18:00 - 23:00 (МСК)</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="glass-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <span>BEZOBRAZIE</span>
+                    </div>
+                    <p>Элитный киберспортивный клан PUBG Mobile © <span class="current-year">2025</span></p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#home">Главная</a>
+                    <a href="#about">О клане</a>
+                    <a href="#members">Состав</a>
+                    <a href="#achievements">Достижения</a>
+                    <a href="#join">Вступить</a>
+                </div>
+                
+                <div class="footer-disclaimer">
+                    <p>Bezobrazie Clan не аффилирован с PUBG Corporation или Tencent Games. Все права на игру принадлежат их правообладателям.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Навигация
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Переключение меню на мобильных устройствах
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Плавная прокрутка при клике на ссылку
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Закрытие меню на мобильных устройствах
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    
+                    // Получаем целевой элемент для прокрутки
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // Удаление активного класса у всех ссылок
+                        navLinks.forEach(item => item.classList.remove('active'));
+                        
+                        // Добавление активного класса к текущей ссылке
+                        this.classList.add('active');
+                        
+                        // Плавная прокрутка к элементу
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Обновление URL без перезагрузки страницы
+                        history.pushState(null, null, `#${targetId}`);
+                    }
+                });
+            });
+            
+            // Обработка хеша в URL при загрузке страницы
+            const currentHash = window.location.hash.substring(1);
+            if (currentHash) {
+                const targetElement = document.getElementById(currentHash);
+                if (targetElement) {
+                    // Прокрутка к элементу
+                    setTimeout(() => {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 100);
+                    
+                    // Активация соответствующей ссылки
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${currentHash}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            }
+            
+            // Изменение активной ссылки при прокрутке
+            const sections = document.querySelectorAll('section[id]');
+            
+            function updateActiveLink() {
+                const scrollPosition = window.scrollY + 100; // Небольшой отступ
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Функция для показа уведомлений
+            function showNotification(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = `notification ${type} show`;
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+            
+            // Обработка формы вступления с отправкой в Telegram
+            const joinForm = document.getElementById('joinForm');
+            if (joinForm) {
+                joinForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Сбор данных формы
+                    const formData = {
+                        nickname: document.getElementById('nickname').value.trim(),
+                        timezone: document.getElementById('timezone').value.trim(),
+                        telegram: document.getElementById('telegram').value.trim(),
+                        rank: document.getElementById('rank').value
+                    };
+                    
+                    // Валидация
+                    if (!formData.nickname || !formData.timezone || !formData.telegram || !formData.rank) {
+                        showNotification('Пожалуйста, заполните все поля формы.', 'error');
+                        return;
+                    }
+                    
+                    // Валидация UID (только цифры, минимум 9 символов)
+                    if (!/^\d{9,}$/.test(formData.nickname)) {
+                        showNotification('UID должен содержать только цифры и быть не менее 9 символов.', 'error');
+                        return;
+                    }
+                    
+                    // Валидация Telegram (username или номер телефона)
+                    if (!/^(@\w{5,32}|\+\d{11,15})$/.test(formData.telegram)) {
+                        showNotification('Введите корректный Telegram (@username или номер телефона).', 'error');
+                        return;
+                    }
+                    
+                    // Имитация отправки данных
+                    const submitButton = joinForm.querySelector('.submit-button');
+                    const originalText = submitButton.innerHTML;
+                    
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+                    submitButton.disabled = true;
+                    
+                    try {
+                        // Формируем сообщение для Telegram
+                        const message = `📋 НОВАЯ ЗАЯВКА В КЛАН BEZOBRAZIE 📋
+                        
+👤 UID: ${formData.nickname}
+🌐 Часовой пояс: ${formData.timezone}
+📱 Telegram: ${formData.telegram}
+🏆 Ранг: ${formData.rank}
+⏰ Время отправки: ${new Date().toLocaleString('ru-RU')}
+🌐 Страница: ${window.location.href}`;
+                        
+                        // ID получателя (ваш Telegram ID)
+                        const chatId = '6576397378';
+                        
+                        // Ключ API бота (нужно создать бота через @BotFather)
+                        // ВАЖНО: В реальном проекте НЕ храните токен в клиентском коде!
+                        // Используйте серверную часть (например, на Node.js, Python, PHP)
+                        const botToken = '8517882053:AAEIhfKjZIVeNsHEch1oj9IAAKbZCHUzEGo'; // Замените на реальный токен
+                        
+                        // URL для отправки сообщения
+                        const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+                        
+                        // Параметры запроса
+                        const params = {
+                            chat_id: chatId,
+                            text: message,
+                            parse_mode: 'HTML'
+                        };
+                        
+                        // Отправляем запрос в Telegram
+                        const response = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(params)
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.ok) {
+                            showNotification('✅ Заявка успешно отправлена! С вами свяжутся в Telegram в течение 24 часов.', 'success');
+                            joinForm.reset();
+                            
+                            // Прокрутка к секции контактов
+                            const contactsSection = document.getElementById('contacts');
+                            if (contactsSection) {
+                                contactsSection.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                                
+                                // Обновление активной ссылки
+                                navLinks.forEach(link => link.classList.remove('active'));
+                                document.querySelector('a[href="#contacts"]').classList.add('active');
+                                history.pushState(null, null, '#contacts');
+                            }
+                        } else {
+                            showNotification('❌ Ошибка при отправке заявки. Попробуйте позже.', 'error');
+                            console.error('Telegram API Error:', result);
+                        }
+                        
+                    } catch (error) {
+                        console.error('Ошибка:', error);
+                        showNotification('❌ Ошибка сети. Проверьте соединение и попробуйте снова.', 'error');
+                    } finally {
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                    }
+                });
+            }
+            
+            // Добавление эффектов при скролле
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                const bgBlur = document.querySelector('.bg-blur');
+                
+                // Параллакс эффект для фона
+                if (bgBlur) {
+                    bgBlur.style.transform = `translateY(${scrollPosition * 0.1}px)`;
+                }
+                
+                // Обновление активной ссылки при прокрутке
+                updateActiveLink();
+            });
+            
+            // Инициализация частиц фона
+            initParticles();
+            
+            // Добавление случайных частиц на фон
+            function initParticles() {
+                const particlesContainer = document.querySelector('.bg-particles');
+                if (!particlesContainer) return;
+                
+                // Очищаем существующие частицы
+                particlesContainer.innerHTML = '';
+                
+                // Создаем новые частицы
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'absolute';
+                    particle.style.width = Math.random() * 3 + 'px';
+                    particle.style.height = particle.style.width;
+                    particle.style.background = Math.random() > 0.5 ? 'var(--pink)' : 'var(--light-pink)';
+                    particle.style.borderRadius = '50%';
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.top = Math.random() * 100 + 'vh';
+                    particle.style.opacity = Math.random() * 0.5 + 0.2;
+                    particle.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px ${particle.style.background}`;
+                    
+                    // Анимация
+                    const duration = Math.random() * 10 + 10;
+                    particle.style.animation = `float ${duration}s infinite linear`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Добавление интерактивных эффектов при наведении на карточки
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateY = (x - centerX) / 25;
+                    const rotateX = (centerY - y) / 25;
+                    
+                    this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+                });
+            });
+            
+            // Автоматическое обновление статистики
+            function updateStats() {
+                const statNumbers = document.querySelectorAll('.stat-number');
+                statNumbers.forEach(stat => {
+                    const originalText = stat.textContent;
+                    if (originalText.includes('+')) {
+                        const number = parseInt(originalText);
+                        if (!isNaN(number)) {
+                            // Имитация небольшого увеличения статистики
+                            const newNumber = number + Math.floor(Math.random() * 3);
+                            stat.textContent = newNumber + '+';
+                        }
+                    }
+                });
+            }
+            
+            // Обновляем статистику каждые 30 секунд
+            setInterval(updateStats, 30000);
+            
+            // Инициализация текущего года в футере
+            const currentYear = new Date().getFullYear();
+            const yearElements = document.querySelectorAll('.current-year');
+            yearElements.forEach(element => {
+                element.textContent = currentYear;
+            });
+        });
+    </script>
+</body>
+</html>
